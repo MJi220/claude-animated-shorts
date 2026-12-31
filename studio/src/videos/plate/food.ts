@@ -83,7 +83,7 @@ const day = (f: number, big: number, at = [-99, -99, -99], small = 1): Item[] =>
 };
 export const foodAt = (id: number, f: number): Item[] => {
   switch (id) {
-    case 1: return day(f, 1, [48, 72, 87]);
+    case 1: { const l = day(f, 1); l.forEach((o, i) => { const u = seg(f, [48, 48, 72, 74, 76, 87][i], [60, 60, 84, 86, 88, 99][i]); o.y += 0.2 * Math.sin(Math.PI * u); o.s *= 1 + 0.18 * Math.sin(Math.PI * u); }); return l; } // on the table from frame 0; each meal hops when it is named
     case 2: return day(f, 1.42, [104, 109, 114]);
     case 3: { const sip = f >= 284; return [{ k: "bagel", x: -0.14, y: TOP, z: 0.2, s: 1.35 * pop(f, 214) * bob(f, 1), ry: 0.3 }, { k: "coffee", x: 0.24, y: TOP, z: 0.08, s: sip ? 0 : 1.5 * pop(f, 243) * bob(f, 2), ry: 0.5 }]; }
     case 4: { const m = f >= MOCHA; return [{ k: "bagel", x: -0.16, y: TOP, z: 0.18, s: grow(f, BAGEL, 1.35, 2.7, 16) * bob(f, 1), ry: 0.3 },
