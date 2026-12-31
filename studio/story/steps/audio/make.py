@@ -90,7 +90,7 @@ music = norm_to(music, VL - 6.5, "integrated") * duck
 sfx *= duck ** .8  # effects dip about 3 dB under speech
 bus = voice + music + sfx
 G = dbg(-14.5 - integrated(bus)); x = bus * G
-def limit(x, ceil=dbg(-1.6)):
+def limit(x, ceil=dbg(-3.2)):
     pk = np.abs(signal.resample_poly(x, 4, 1, axis=-1)).max(0)[: 4 * N].reshape(N, 4).max(1); g = np.minimum(1, ceil / np.maximum(pk, 1e-9))
     from scipy.ndimage import minimum_filter1d, uniform_filter1d
     k = ns(.004); return x * uniform_filter1d(minimum_filter1d(g, 2 * k + 1), 2 * k + 1)
