@@ -1,11 +1,12 @@
 # Studio
 
-Remotion project for this fork. It holds two finished shorts (1080x1920 design, 30 fps):
+Remotion project for this fork. It holds three finished shorts (1080x1920 design, 30 fps):
 
 | Short | Composition | Code | Story, voice, sound |
 |---|---|---|---|
 | **Before the Internet** (56.6 s) | `BoredShort` | `src/videos/bored/` | `story/` |
 | **Same Order**, American meals in 1980 and now (52.1 s) | `PlateShort` | `src/videos/plate/` (reuses the look from `bored/`) | `story/plate/` |
+| **Ten Thousand Steps**, 5,000 a day against 10,000 (50.6 s) | `StepsShort` | `src/videos/steps/` (reuses the look from `bored/`) | `story/steps/` |
 
 ## Run it
 ```bash
@@ -20,8 +21,8 @@ browsers on 100-frame pieces. Then join them with `scripts/join.sh out/final.mp4
 touches, for example `scripts/parts.sh 400-499`, and join again. Set `GL=angle` on a machine with a GPU, and
 `CHROME=/path/to/chrome` to pick a browser.
 
-The scripts default to `BoredShort`. For the other one, set the environment first:
-`export COMP=PlateShort FRAMES=1562 MIX=story/plate/audio/mix.wav`.
+The scripts default to `BoredShort`. For the others, set the environment first:
+`export COMP=PlateShort FRAMES=1562 MIX=story/plate/audio/mix.wav` or `export COMP=StepsShort FRAMES=1519 MIX=story/steps/audio/mix.wav`.
 
 ## Where things are
 | Path | What |

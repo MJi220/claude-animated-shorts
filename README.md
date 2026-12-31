@@ -6,7 +6,7 @@ It makes 55-70 s vertical animated story shorts: 2D characters in a colourful 3D
 
 Proven on **The Bridge That Fell for a Song**, a 67 s short about the 1831 Broughton bridge.
 
-> **In this fork:** a working Remotion project lives in [`studio/`](studio/README.md), with two finished shorts, *Before the Internet* and *Same Order*.
+> **In this fork:** a working Remotion project lives in [`studio/`](studio/README.md), with three finished shorts, *Before the Internet*, *Same Order* and *Ten Thousand Steps*.
 
 ## What's inside
 | Path | What it is |
