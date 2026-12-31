@@ -107,8 +107,8 @@ export type FxPlace = { key: string; cw: number; ch: number; draw: (p: Pen) => v
 /** sun = world direction TOWARD the sun (optional: when absent the scene's shadow-casting light is used) */
 export type CamInfo = { pos: THREE.Vector3; right: THREE.Vector3; sun: THREE.Vector3; light: Light };
 
-const hh = (i: number, s = 0) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
-const q = (v: number, n = 120) => Math.round(v * n) / n;
+export const hh = (i: number, s = 0) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
+export const q = (v: number, n = 120) => Math.round(v * n) / n;
 /** drawing resolution by distance: [canvas w, h, scale from the 600 x 1000 design]; sized for the 1440 x 2560 final */
 const tier = (d: number): [number, number, number] =>
   d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
@@ -125,7 +125,7 @@ const light2D = (cam: CamInfo, mirror: boolean) => {
 
 const LID = [0.5, 1, 1, 0.5];
 /** eyelid 0 open .. 1 shut: 4-frame blinks every 0.5-2.3 s, seeded per character */
-const lidAt = (f: number, i: number) => {
+export const lidAt = (f: number, i: number) => {
   let s = Math.round(-60 * hh(i, 9));
   for (let n = 0; s <= f && n < 400; n++) { const k = f - s; if (k >= 0 && k < 4) return LID[k]; s += Math.round(15 + 54 * hh(i * 31 + n, 13)); }
   return 0;
@@ -139,7 +139,7 @@ const CONTACT: Record<"day" | "golden", [number, number, number]> = { day: [0.2,
 const TAIL: [number, number, number] = [0.42, 0.44, 0.62];
 const toSrgb = (v: number) => { const c = clamp01(v); return c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055; };
 const hexOf = (c: [number, number, number], k: number) => "#" + c.map((v) => Math.round(255 * toSrgb(1 - (1 - v) * k)).toString(16).padStart(2, "0")).join("");
-const blob = (out: Stage, x: number, y: number, z: number, sc = 1, k = 1) => {
+export const blob = (out: Stage, x: number, y: number, z: number, sc = 1, k = 1) => {
   const hl = Math.hypot(SUN.x, SUN.z) || 1, ox = -SUN.x / hl, oz = -SUN.z / hl, rot = Math.atan2(-ox, -oz);
   if (LNAME === "day") {
     const el = Math.asin(Math.min(0.99, Math.max(0.1, SUN.y)));
@@ -155,22 +155,22 @@ const blob = (out: Stage, x: number, y: number, z: number, sc = 1, k = 1) => {
 
 
 // ---------------- helpers ----------------
-type Ctx = { f: number; t: number; cam: CamInfo; out: Stage };
+export type Ctx = { f: number; t: number; cam: CamInfo; out: Stage };
 type PO = { side?: boolean; mirror?: boolean; scale?: number; shadow?: number; roll?: number; raw?: boolean };
 const outfitIds = new Map<Outfit, number>();
 const oid = (o: Outfit) => { let i = outfitIds.get(o); if (i === undefined) outfitIds.set(o, (i = outfitIds.size)); return i; };
 /** a character at (x, y, z); fo = front pose, or a side pose with po.side. seed also picks the blink rhythm */
-const actor = (c: Ctx, o: Outfit, seed: number, x: number, y: number, z: number, fo: Omit<FrontOpts, "mode"> & Omit<SideOpts, "mode"> & { mode?: FrontOpts["mode"] | SideOpts["mode"] }, po: PO = {}) => {
+export const actor = (c: Ctx, o: Outfit, seed: number, x: number, y: number, z: number, fo: Omit<FrontOpts, "mode"> & Omit<SideOpts, "mode"> & { mode?: FrontOpts["mode"] | SideOpts["mode"] }, po: PO = {}) => {
   const sc = po.scale ?? 1, d = c.cam.pos.distanceTo(tmp.set(x, y + 1.2, z)) / sc, [w, h, k] = tier(d);
   const op = { blink: lidAt(c.f, seed), ...fo, light: light2D(c.cam, !!po.mirror), seed: (seed % 7) + 1 };
   c.out.places.push({ key: `${po.side ? "S" : "F"}|${oid(o)}|${fkey(op)}`, x, y, z, scale: sc, mirror: po.mirror, roll: po.roll, size: [w, h, k],
     draw: (p) => (po.side ? bodySide(p, o, op as SideOpts) : bodyFront(p, o, op as FrontOpts)) });
   if (po.shadow !== 0) blob(c.out, x, y, z, sc, po.shadow ?? 1);
 };
-const card = (c: Ctx, key: string, cw: number, ch: number, draw: (p: Pen) => void, x: number, y: number, z: number, w: number, h: number, extra: Partial<FxPlace> = {}) =>
+export const card = (c: Ctx, key: string, cw: number, ch: number, draw: (p: Pen) => void, x: number, y: number, z: number, w: number, h: number, extra: Partial<FxPlace> = {}) =>
   c.out.fx.push({ key, cw, ch, draw, x, y, z, w, h, ...extra });
 /** pool canvases drawn at k x design size, for cards seen close up */
-const hd = (k: number, draw: (p: Pen) => void) => (p: Pen) => { p.g.scale(k, k); draw(p); };
+export const hd = (k: number, draw: (p: Pen) => void) => (p: Pen) => { p.g.scale(k, k); draw(p); };
 
 // ---------------- the cast ----------------
 const KELLY: Outfit = { jacket: "#d04a35", pants: "#3b4a6b", boots: "#3a2c2c", hat: "hair", hair: "#6b3f22", buttons: "#f1e6c8" };
@@ -350,6 +350,8 @@ const room = (id: number, c: Ctx) => {
   if (f >= 1364) SCI.forEach((o, i) => actor(c, o, 8 + i, (i ? 0.62 : -0.62) + 0, 0.55, -3.35, { mode: "stand", look: 0, expr: f >= 1446 ? "smile" : "neutral", hands: [[-0.1, 0.12], null], hold: ["clip", null] }, { shadow: 0 }));
 };
 
+/** light state for one frame; other stories call this before placing actors */
+export const setLight = (cam: CamInfo) => { SUN.copy(cam.sun); LNAME = cam.light; };
 export const stage = (id: number, f: number, cam: CamInfo): Stage => {
   SUN.copy(cam.sun); LNAME = cam.light;
   const c: Ctx = { f, t: f / FPS, cam, out: { places: [], fx: [] } };

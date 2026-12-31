@@ -1,6 +1,11 @@
 # Studio
 
-Remotion project for this fork. It holds one finished short, **Before the Internet** (`BoredShort`, 1080x1920, 30 fps, 56.6 s).
+Remotion project for this fork. It holds two finished shorts (1080x1920 design, 30 fps):
+
+| Short | Composition | Code | Story, voice, sound |
+|---|---|---|---|
+| **Before the Internet** (56.6 s) | `BoredShort` | `src/videos/bored/` | `story/` |
+| **Same Order**, American meals in 1980 and now (52.1 s) | `PlateShort` | `src/videos/plate/` (reuses the look from `bored/`) | `story/plate/` |
 
 ## Run it
 ```bash
@@ -14,6 +19,9 @@ node scripts/render.mjs out/final.mp4         # full 1440x2560 render plus sound
 browsers on 100-frame pieces. Then join them with `scripts/join.sh out/final.mp4`. After a fix, re-render only the pieces it
 touches, for example `scripts/parts.sh 400-499`, and join again. Set `GL=angle` on a machine with a GPU, and
 `CHROME=/path/to/chrome` to pick a browser.
+
+The scripts default to `BoredShort`. For the other one, set the environment first:
+`export COMP=PlateShort FRAMES=1562 MIX=story/plate/audio/mix.wav`.
 
 ## Where things are
 | Path | What |
