@@ -10,9 +10,10 @@ npm run check                                 # type check
 node scripts/stills.mjs out/s/ 60,440,1130    # single frames
 node scripts/render.mjs out/final.mp4         # full 1440x2560 render plus sound
 ```
-Rendering without a GPU takes over an hour. Set `GL=angle` on a machine with a GPU, and `CHROME=/path/to/chrome` to pick a browser.
-To re-render only some shots: `scripts/parts.sh 0-223 224-311 ...`, then `scripts/join.sh out/final.mp4`.
-`join.sh` needs `out/parts/` to cover every frame, 0 to 1698.
+`render.mjs` uses one browser. Without a GPU, `scripts/parts.sh` is much faster (about 30 minutes on 4 cores): it runs four
+browsers on 100-frame pieces. Then join them with `scripts/join.sh out/final.mp4`. After a fix, re-render only the pieces it
+touches, for example `scripts/parts.sh 400-499`, and join again. Set `GL=angle` on a machine with a GPU, and
+`CHROME=/path/to/chrome` to pick a browser.
 
 ## Where things are
 | Path | What |
